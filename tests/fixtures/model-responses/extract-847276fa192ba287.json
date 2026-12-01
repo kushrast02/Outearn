@@ -1,0 +1,120 @@
+{
+  "document": {
+    "title": "Share Purchase Agreement (redacted public version)",
+    "parties": "The Shareholders of ICAR Vision Systems, S.L. (Sellers), Mitek Holding B.V. (Buyer) and Mitek Systems, Inc. (Buyer's Guarantor)",
+    "date": "16 October 2017"
+  },
+  "earnoutFound": true,
+  "structure": {
+    "kind": "mixed_metrics",
+    "supported": "none",
+    "periodLabel": "Year One",
+    "analysedPeriod": "Year One Earn-Out: 12 months to September 30, 2018",
+    "explanation": "Schedule 3.4 sets two annual earn-outs, each split between a revenue component and an EBITDA component and paid in 10% steps from a table. The revenue targets, EBITDA targets, the revenue/EBITDA split and several percentages are redacted in this public filing, so no payout can be calculated.",
+    "unsupportedParts": [
+      "Revenue component of each earn-out",
+      "Tiered EBITDA payout table in 10% steps rather than a straight line",
+      "Year Two earn-out and carry-over of excess Year 1 results",
+      "Q4 2017 escrow condition that changes payout amounts"
+    ]
+  },
+  "terms": {
+    "currency": {
+      "status": "found",
+      "value": "EUR",
+      "evidence": [{ "page": 43, "quote": "an amount in EUR equal to up to the Relevant Percentage of the Final Price" }],
+      "note": null,
+      "alternatives": []
+    },
+    "metric": {
+      "status": "found",
+      "value": "Revenue and EBITDA",
+      "evidence": [{ "page": 46, "quote": "assigned to Revenue" }],
+      "note": "Mixed metrics; the split between revenue and EBITDA is redacted.",
+      "alternatives": []
+    },
+    "measurementPeriod": {
+      "status": "found",
+      "value": "12 months to September 30, 2018 (Year One)",
+      "evidence": [{ "page": 43, "quote": "following the completion of Target’s financial audit of the 12 months prior to September 30, 2018 (the “Year One Earn-Out”)" }],
+      "note": null,
+      "alternatives": []
+    },
+    "lowerThreshold": {
+      "status": "redacted",
+      "value": null,
+      "evidence": [{ "page": 43, "quote": "of the Year One Earn-Out shall be paid in accordance with the EBITDA targets and calculation guidelines contained in Section 2 of this" }],
+      "note": "EBITDA targets in the Section 2 table are shown as […***…].",
+      "alternatives": []
+    },
+    "target": {
+      "status": "redacted",
+      "value": null,
+      "evidence": [{ "page": 47, "quote": "If Year 1 EBITDA achievement exceeds the maximum target of […***…] EUR" }],
+      "note": null,
+      "alternatives": []
+    },
+    "maxPayout": {
+      "status": "ambiguous",
+      "value": "860625",
+      "evidence": [{ "page": 48, "quote": "100% € 860.625 € 478.125" }],
+      "note": "Top row of the Year 1 EBITDA table. The amount depends on whether the 2017 Q4 condition is met.",
+      "alternatives": [
+        { "value": "478125", "condition": "Applies if the 2017 Q4 Condition is met", "evidence": [{ "page": 48, "quote": "100% € 860.625 € 478.125" }] }
+      ]
+    },
+    "payoutAtThreshold": {
+      "status": "missing",
+      "value": null,
+      "evidence": [],
+      "note": "The table pays in 10% steps; the lowest paying step's threshold is redacted.",
+      "alternatives": []
+    },
+    "formula": {
+      "status": "found",
+      "value": "tiered_table",
+      "evidence": [{ "page": 48, "quote": "90% € 774.563 € 430.313" }],
+      "note": "Stepped table, not a straight line.",
+      "alternatives": []
+    }
+  },
+  "costTreatments": [
+    {
+      "category": "Intercompany allocation charges (buyer-group charges)",
+      "treatment": "excluded",
+      "conditions": "Intercompany allocation charges to or from the Target are excluded.",
+      "evidence": [{ "page": 47, "quote": "Any intercompany allocation charges to / from Target will be excluded for the calculation of the EBITDA results" }]
+    },
+    {
+      "category": "Integration costs",
+      "treatment": "excluded",
+      "conditions": "Must be disclosed in advance and agreed between Buyer and Target.",
+      "evidence": [{ "page": 47, "quote": "EBITDA calculation will exclude integration related costs. Such costs need to be disclosed in advance and agreed upon between Buyer and Target." }]
+    }
+  ],
+  "dependencies": [
+    {
+      "kind": "cross_period",
+      "description": "Year 1 EBITDA above the maximum target counts towards the Year 2 revenue target.",
+      "effect": "Links the two years.",
+      "evidence": [{ "page": 47, "quote": "If Year 1 EBITDA achievement exceeds the maximum target of […***…] EUR, the excess amount will be counted towards the revenue target for Year 2." }]
+    }
+  ],
+  "missingItems": [
+    {
+      "name": "Unredacted Schedule 3.4 (confidential treatment requested; text filed separately with the SEC)",
+      "prevents": "The revenue and EBITDA targets and the revenue/EBITDA split are redacted, so the payout cannot be calculated.",
+      "affectedTerms": ["lowerThreshold", "target"],
+      "evidence": [{ "page": 1, "quote": "Text Omitted and Filed Separately" }]
+    }
+  ],
+  "questions": [
+    {
+      "about": "target",
+      "question": "Can the sellers provide the unredacted Schedule 3.4 targets and the revenue/EBITDA mix?",
+      "interpretations": []
+    }
+  ],
+  "workedExamples": [],
+  "suspectedInstructions": []
+}

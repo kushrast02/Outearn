@@ -1,0 +1,30 @@
+{
+  "costLabel": "insurance",
+  "existingTreatment": {
+    "reading": "qualifies",
+    "explanation": "EBITDA is measured as if the business were a separate and independent entity, so the cost of insurance the business needs would ordinarily reduce EBITDA. Charges from buyer affiliates are adjusted to fair market value, and buyer-affiliate arrangements must not be materially less favourable than third-party terms. Nothing excludes insurance or caps the amount.",
+    "missingFact": null,
+    "evidence": [
+      { "page": 16, "quote": "calculated as if the Covered Business were being operated as a separate and independent entity" },
+      { "page": 16, "quote": "shall be adjusted to the extent necessary to reflect fair market value pricing and arms-length dealing" }
+    ]
+  },
+  "existingClauseSufficient": {
+    "sufficient": false,
+    "explanation": "The fair-value adjustment limits overpricing but not the amount of cover allocated. A group-policy allocation at fair value would still reduce EBITDA in full."
+  },
+  "options": [
+    {
+      "title": "Cap allocated group insurance cost for earnout purposes",
+      "existingWording": { "page": 16, "quote": "the amount of any net income or net loss arising out of any provision of goods or services to the Company by any Affiliate of the Company, including Seller, shall be adjusted to the extent necessary to reflect fair market value pricing and arms-length dealing" },
+      "issue": "If the Company moves onto Buyer's group insurance policy, the allocated premium reduces Covered Period EBITDA with no ceiling, and between the EBITDA Threshold and the EBITDA Cap each dollar of EBITDA is worth about $8.55 of earnout.",
+      "proposedEdit": "For purposes of calculating EBITDA under this Section 2.08, the aggregate cost of insurance allocated to the Company under any insurance policy maintained by Buyer or its Affiliates shall not exceed $40,000 for the Covered Period.",
+      "buyerCanStill": "Put the Company on the group policy and allocate premium to it in its own accounts.",
+      "sellerGains": "A fixed ceiling on how much group insurance cost can reduce earnout EBITDA.",
+      "objectionOrConcession": "Buyer may argue a standalone business would bear its full insurance cost. A possible concession is to set the cap at the Company's pre-closing premium.",
+      "callQuestion": "What premium do you expect to allocate to the Company for the Covered Period, and how does it compare with its current standalone cover?",
+      "mechanism": { "kind": "cap_qualifying_charge", "capAmount": "40000", "nonMonetaryBenefit": null }
+    }
+  ],
+  "suspectedInstructions": []
+}
