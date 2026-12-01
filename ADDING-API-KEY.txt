@@ -1,0 +1,76 @@
+HOW TO ADD AN AI API KEY TO OUTEARN
+===================================
+
+Why: Outearn uses an AI model to read uploaded agreements. Without a key, the
+"Try a public agreement" example works, but uploading your own PDF shows
+"No AI model is configured".
+
+Cost: creating a key is free. Using it is billed by the provider (usually you
+prepay about $5). One agreement costs roughly $0.05 to $0.50. You can set a
+spending limit in the provider's dashboard.
+
+You only need ONE of the two options below.
+
+
+STEP 1 - Get a key
+------------------
+Option A, OpenAI:
+  1. Go to https://platform.openai.com/api-keys and sign in.
+  2. Add credit under Settings > Billing if asked.
+  3. Click "Create new secret key" and copy it (it starts with sk-).
+
+Option B, Anthropic (Claude):
+  1. Go to https://console.anthropic.com/settings/keys and sign in.
+  2. Add credit under Billing if asked.
+  3. Click "Create Key" and copy it (it starts with sk-ant-).
+
+Keep the key private. Do not paste it into chats, emails or code.
+
+
+STEP 2 - Put the key in a file called .env.local
+------------------------------------------------
+  1. Open the outearn folder.
+  2. Make a copy of the file ".env.example" and name the copy ".env.local"
+     (exactly that name, starting with a dot, no .txt on the end).
+     In a terminal opened in the outearn folder you can run:
+         copy .env.example .env.local        (Windows Command Prompt)
+         cp .env.example .env.local          (Git Bash, macOS, Linux)
+  3. Open .env.local in a text editor (Notepad or VS Code).
+  4. Paste your key after the = sign on the matching line, with no spaces
+     or quotes. For example:
+         OPENAI_API_KEY=sk-your-key-here
+     or
+         ANTHROPIC_API_KEY=sk-ant-your-key-here
+  5. Save the file.
+
+.env.local is already ignored by git, so it will not be uploaded to GitHub.
+
+
+STEP 3 - Restart Outearn
+------------------------
+  1. If Outearn is running, stop it (click the terminal and press Ctrl+C).
+  2. Start it again:
+         npm run dev
+  3. Open http://localhost:3000 . The warning "No AI model is configured"
+     under "Upload agreement PDF" should be gone.
+
+
+CHECK IT WORKED
+---------------
+Open http://localhost:3000/api/status in your browser.
+  {"model":{"configured":true,...}}   means the key was found.
+  {"model":{"configured":false}}      means it was not: check the file name is
+                                       exactly .env.local, it is in the outearn
+                                       folder, and you restarted.
+
+If uploads then fail with "HTTP 401", the key is wrong. With "HTTP 429",
+the account has no credit or is rate-limited.
+
+
+OPTIONAL SETTINGS
+-----------------
+Choose a different model by adding a line to .env.local, for example:
+    OPENAI_MODEL=<a model name from the OpenAI models page>
+    ANTHROPIC_MODEL=<a model name from the Anthropic models page>
+If both keys are present, OpenAI is used unless you add:
+    OUTEARN_MODEL_PROVIDER=anthropic

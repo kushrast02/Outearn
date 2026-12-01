@@ -1,0 +1,163 @@
+{
+  "document": {
+    "title": "Asset Purchase Agreement",
+    "parties": "IW-Origen, LLC (Purchaser), a subsidiary of InnerWorkings, Inc.; Origen Partners, Inc. (Seller); Michael and Kim J. Stoecker (Shareholders)",
+    "date": "October 2, 2008"
+  },
+  "earnoutFound": true,
+  "structure": {
+    "kind": "multi_period_linear_capped",
+    "supported": "partial",
+    "periodLabel": "First-period",
+    "analysedPeriod": "First EBITDA Measurement Period: October 1, 2008 to September 30, 2009",
+    "explanation": "Section 8 sets separate EBITDA earn-out payments for three measurement periods, each straight-line between 90% and 100% of an EBITDA target and capped at a maximum, plus a cumulative payment. The first-period payout can be calculated on its own. Surplus EBITDA can later be moved between periods, so the eventual first-period amount may differ.",
+    "unsupportedParts": [
+      "Second and Third EBITDA Measurement Period payouts (Section 8(f)(iii) to (vi))",
+      "EBITDA Surplus applied to prior or subsequent periods (Section 8(f)(vii))",
+      "Cumulative Earn-Out Payment of $3,000,000 (Section 8(g))"
+    ]
+  },
+  "terms": {
+    "currency": {
+      "status": "found",
+      "value": "USD",
+      "evidence": [{ "page": 13, "quote": "Purchaser shall pay to Seller an EBITDA Earn-Out Payment in an amount equal to $2,625,000 (two million six hundred twenty-five thousand dollars)" }],
+      "note": null,
+      "alternatives": []
+    },
+    "metric": {
+      "status": "found",
+      "value": "EBITDA",
+      "evidence": [{ "page": 10, "quote": "“EBITDA” shall mean, for any period, the earnings of the Business attributable to all Earn-Out Accounts, excluding interest, taxes, depreciation and amortization, as reasonably determined by Purchaser in accordance with GAAP consistently applied" }],
+      "note": "Only earnings attributable to Earn-Out Accounts count.",
+      "alternatives": []
+    },
+    "measurementPeriod": {
+      "status": "found",
+      "value": "October 1, 2008 to September 30, 2009 (First EBITDA Measurement Period)",
+      "evidence": [{ "page": 11, "quote": "“First EBITDA Measurement Period” shall mean the period beginning on October 1, 2008 and ending September 30, 2009." }],
+      "note": null,
+      "alternatives": []
+    },
+    "lowerThreshold": {
+      "status": "found",
+      "value": "3600000",
+      "evidence": [{ "page": 13, "quote": "If EBITDA for the First EBITDA Measurement Period is less than $4,000,000 (four million dollars), but equals or exceeds $3,600,000 (three million six hundred thousand dollars)" }],
+      "note": "Equal to 90% of the $4,000,000 EBITDA target.",
+      "alternatives": []
+    },
+    "target": {
+      "status": "found",
+      "value": "4000000",
+      "evidence": [{ "page": 13, "quote": "If EBITDA for the First EBITDA Measurement Period equals or exceeds $4,000,000 (four million dollars), Purchaser shall pay to Seller an EBITDA Earn-Out Payment in an amount equal to $2,625,000" }],
+      "note": null,
+      "alternatives": []
+    },
+    "maxPayout": {
+      "status": "found",
+      "value": "2625000",
+      "evidence": [{ "page": 13, "quote": "If EBITDA for the First EBITDA Measurement Period equals or exceeds $4,000,000 (four million dollars), Purchaser shall pay to Seller an EBITDA Earn-Out Payment in an amount equal to $2,625,000" }],
+      "note": null,
+      "alternatives": []
+    },
+    "payoutAtThreshold": {
+      "status": "found",
+      "value": "0",
+      "evidence": [{ "page": 13, "quote": "the numerator of which is the positive difference between (x) the EBITDA for the First Measurement Period and (y) ninety percent (90%) of the EBITDA target for the First Measurement Period" }],
+      "note": "At $3,600,000 the numerator is zero, so the payment starts from zero.",
+      "alternatives": []
+    },
+    "formula": {
+      "status": "found",
+      "value": "linear_zero_at_threshold",
+      "evidence": [
+        { "page": 13, "quote": "in an amount equal to $2,625,000 (two million six hundred twenty-five thousand dollars) times a fraction, (A) the numerator of which is the positive difference between (x) the EBITDA for the First Measurement Period and (y) ninety percent (90%) of the EBITDA target for the First Measurement Period" },
+        { "page": 14, "quote": "denominator of which is ten percent (10%) of the EBITDA target for the First EBITDA Measurement Period" }
+      ],
+      "note": null,
+      "alternatives": []
+    }
+  },
+  "costTreatments": [
+    {
+      "category": "Buyer-group corporate overhead",
+      "treatment": "excluded",
+      "conditions": "Corporate overhead charges by or among Purchaser and its affiliates do not reduce EBITDA, subject to the proviso for the Business's own finance, accounting and IT staff and for allocable third-party costs.",
+      "evidence": [{ "page": 11, "quote": "(iv) any corporate overhead charges by or among Purchaser and its subsidiaries or affiliates" }]
+    },
+    {
+      "category": "Third-party products or services bought by the buyer group, including group insurance",
+      "treatment": "included_with_conditions",
+      "conditions": "The Business may be charged its allocable share, as reasonably determined by Purchaser, provided the cost does not exceed Seller's historical expense for that type of product or service, allowing for general market price increases.",
+      "evidence": [
+        { "page": 11, "quote": "its allocable share (as reasonably determined by Purchaser) of any out-of-pocket costs for products or services purchased or procured by IW or its subsidiaries or affiliates from third parties for the benefit of the Business" },
+        { "page": 11, "quote": "IW may purchase insurance for all operating subsidiaries, including the Business, and allocate a portion of the cost thereof to the Business" },
+        { "page": 11, "quote": "provided the cost for such products or services do not exceed the amount of expense (if any) historically incurred by Seller for such type of product or service" }
+      ]
+    },
+    {
+      "category": "Transaction costs",
+      "treatment": "excluded",
+      "conditions": "Legal, audit and accounting fees for this transaction do not reduce EBITDA.",
+      "evidence": [{ "page": 11, "quote": "any transactional costs and expenses, including legal, audit and accounting fees, incurred in connection with the transaction contemplated by this Agreement" }]
+    }
+  ],
+  "dependencies": [
+    {
+      "kind": "cross_period",
+      "description": "EBITDA above a period's target (EBITDA Surplus) can be applied to earlier or later periods that fell short; surplus applied to a later period is capped at $100,000.",
+      "effect": "A later period can top up the first-period payment, so the eventual first-period amount may be higher than calculated here.",
+      "evidence": [
+        { "page": 14, "quote": "such EBITDA Surplus shall be applied, without duplication, to the calculation of EBITDA for one or more prior or subsequent EBITDA" },
+        { "page": 15, "quote": "the amount of the EBITDA Surplus applied to any subsequent EBITDA Measurement Period shall not exceed $100,000" }
+      ]
+    },
+    {
+      "kind": "other",
+      "description": "A separate $3,000,000 Cumulative Earn-Out Payment is due if cumulative EBITDA reaches $18,000,000 by September 30, 2012.",
+      "effect": "Not part of the first-period payout.",
+      "evidence": [{ "page": 15, "quote": "upon Cumulative EBITDA equaling or exceeding $18,000,000 (eighteen million dollars) on or prior to September 30, 2012" }]
+    },
+    {
+      "kind": "schedule",
+      "description": "EBITDA counts only earnings from Earn-Out Accounts: existing accounts listed on Schedule 8(a) plus approved new accounts.",
+      "effect": "Which customers count affects the EBITDA figure used, not the payout formula.",
+      "evidence": [{ "page": 11, "quote": "“Existing Accounts” shall mean all customer accounts of Seller as of the Closing listed on Schedule 8(a)" }]
+    },
+    {
+      "kind": "other",
+      "description": "Purchaser may set off certain working capital amounts against payments under Section 8.",
+      "effect": "May reduce the cash actually paid.",
+      "evidence": [{ "page": 10, "quote": "against amounts otherwise payable under Section 8. The exercise of such a right of set-off by Purchaser in good faith" }]
+    }
+  ],
+  "missingItems": [
+    {
+      "name": "Schedule 8(a) (list of Existing Accounts)",
+      "prevents": "Checking which customer accounts' earnings count towards EBITDA. It does not prevent the payout calculation from an assumed EBITDA figure.",
+      "affectedTerms": [],
+      "evidence": [{ "page": 11, "quote": "“Existing Accounts” shall mean all customer accounts of Seller as of the Closing listed on Schedule 8(a)" }]
+    }
+  ],
+  "questions": [
+    {
+      "about": "costs",
+      "question": "Would an allocated group insurance charge exceed the insurance expense Seller historically incurred for that cover, after allowing for general market price increases?",
+      "interpretations": [
+        { "label": "Within historical expense", "consequence": "The allocation qualifies and reduces earn-out EBITDA." },
+        { "label": "Above historical expense", "consequence": "The proviso is not met, so the charge (or at least the excess) does not qualify." }
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "metricValue": "3920000",
+      "payout": "2100000",
+      "evidence": [
+        { "page": 14, "quote": "if the EBITDA for the First Measurement Period is equal to $3,920,000, then the EBITDA Earn-Out Payment pursuant to this clause (ii) shall be calculated as follows" },
+        { "page": 14, "quote": "divided by $400,000 [or 10% of $4,000,000] = $2,100,000" }
+      ]
+    }
+  ],
+  "suspectedInstructions": []
+}

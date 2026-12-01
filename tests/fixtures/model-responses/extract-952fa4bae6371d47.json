@@ -1,0 +1,133 @@
+{
+  "document": {
+    "title": "Stock Purchase Agreement",
+    "parties": "TechPrecision Corporation (Buyer) and Doerfer Corporation (Seller)",
+    "date": "November 22, 2023"
+  },
+  "earnoutFound": true,
+  "structure": {
+    "kind": "single_period_linear_capped",
+    "supported": "full",
+    "periodLabel": "Covered Period",
+    "analysedPeriod": "Covered Period: November 1, 2023 to October 31, 2024",
+    "explanation": "Section 2.08 pays one EBITDA earnout for a single one-year Covered Period: nothing at or below the EBITDA Threshold, straight-line between the EBITDA Threshold and the EBITDA Cap, and the Maximum Potential Earnout Payment at or above the EBITDA Cap.",
+    "unsupportedParts": []
+  },
+  "terms": {
+    "currency": {
+      "status": "found",
+      "value": "USD",
+      "evidence": [{ "page": 12, "quote": "entitled to receive an earnout payment of up to twenty-five million dollars ($25,000,000)" }],
+      "note": null,
+      "alternatives": []
+    },
+    "metric": {
+      "status": "found",
+      "value": "EBITDA",
+      "evidence": [{ "page": 16, "quote": "“EBITDA” of the Covered Business for the Covered Period shall mean the net income or net loss from operations of the Covered Business for the Covered Period before interest, taxes, depreciation and amortization" }],
+      "note": "Calculated as if the Covered Business were a separate and independent entity.",
+      "alternatives": []
+    },
+    "measurementPeriod": {
+      "status": "found",
+      "value": "November 1, 2023 to October 31, 2024 (Covered Period)",
+      "evidence": [{ "page": 16, "quote": "“Covered Period” means the one-year period beginning on November 1, 2023 and ending on October 31, 2024." }],
+      "note": null,
+      "alternatives": []
+    },
+    "lowerThreshold": {
+      "status": "found",
+      "value": "11175000",
+      "evidence": [{ "page": 16, "quote": "“EBITDA Threshold” means eleven million one hundred and seventy-five thousand dollars ($11,175,000)." }],
+      "note": null,
+      "alternatives": []
+    },
+    "target": {
+      "status": "found",
+      "value": "14100000",
+      "evidence": [{ "page": 16, "quote": "“EBITDA Cap” means fourteen million one hundred thousand dollars ($14,100,000)." }],
+      "note": "The agreement calls the target the \"EBITDA Cap\". The maximum is paid at or above it.",
+      "alternatives": []
+    },
+    "maxPayout": {
+      "status": "ambiguous",
+      "value": "25000000",
+      "evidence": [{ "page": 12, "quote": "entitled to receive an earnout payment of up to twenty-five million dollars ($25,000,000) as determined as provided in this Section 2.08" }],
+      "note": "The maximum falls to $24,209,163 if the second TRIMILL machining center is not ordered or the order is cancelled.",
+      "alternatives": [
+        {
+          "value": "24209163",
+          "condition": "Applies if the second TRIMILL 5-axis machining center is not ordered or the order is cancelled",
+          "evidence": [{ "page": 12, "quote": "the maximum amount of the Earnout Amount shall be reduced to twenty-four million two hundred nine thousand one hundred sixty-three dollars ($24,209,163)" }]
+        }
+      ]
+    },
+    "payoutAtThreshold": {
+      "status": "found",
+      "value": "0",
+      "evidence": [{ "page": 12, "quote": "less than or equal to the EBITDA Threshold, the amount of the EBITDA Payment shall be zero dollars ($0)" }],
+      "note": null,
+      "alternatives": []
+    },
+    "formula": {
+      "status": "found",
+      "value": "linear_zero_at_threshold",
+      "evidence": [{ "page": 12, "quote": "multiplied by (ii) a fraction, the numerator of which is the amount by which EBITDA for the Covered Business for the Covered Period exceeds the EBITDA Threshold up to the EBITDA Cap, and the denominator of which is the EBITDA Cap minus the EBITDA Threshold" }],
+      "note": null,
+      "alternatives": []
+    }
+  },
+  "costTreatments": [
+    {
+      "category": "Goods or services provided by affiliates of the Company (including the buyer group)",
+      "treatment": "included_with_conditions",
+      "conditions": "Included, but adjusted to fair market value and arm's-length pricing.",
+      "evidence": [{ "page": 16, "quote": "the amount of any net income or net loss arising out of any provision of goods or services to the Company by any Affiliate of the Company, including Seller, shall be adjusted to the extent necessary to reflect fair market value pricing and arms-length dealing" }]
+    },
+    {
+      "category": "Buyer-group overhead and shared costs",
+      "treatment": "unclear",
+      "conditions": "There is no express overhead exclusion. EBITDA is measured as if the business were a separate and independent entity, and buyer-affiliate transactions must not be materially less favourable than third-party terms.",
+      "evidence": [
+        { "page": 16, "quote": "calculated as if the Covered Business were being operated as a separate and independent entity" },
+        { "page": 15, "quote": "none of the Buyer or any of its Affiliates will enter into any material agreement or transaction with the Company on terms, taken as a whole, that are materially less favorable to the Company as are available from non-affiliated third parties" }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "kind": "other",
+      "description": "Any Earnout Amount is paid in six equal installments, the first due June 30, 2025.",
+      "effect": "Affects timing of cash, not the amount calculated.",
+      "evidence": [{ "page": 14, "quote": "Buyer shall pay Seller such Earnout Amount in six (6) equal installments" }]
+    },
+    {
+      "kind": "other",
+      "description": "A change of control during the Covered Period accelerates payment of the Maximum Potential Earnout Payment.",
+      "effect": "Overrides the formula if triggered.",
+      "evidence": [{ "page": 15, "quote": "an amount equal to the Maximum Potential Earnout Payment (the “Acceleration Payment”)" }]
+    }
+  ],
+  "missingItems": [],
+  "questions": [
+    {
+      "about": "maxPayout",
+      "question": "Has the second TRIMILL 5-axis machining center been ordered, and is the order expected to stand?",
+      "interpretations": [
+        { "label": "Ordered and not cancelled", "consequence": "Maximum Potential Earnout Payment is $25,000,000." },
+        { "label": "Not ordered or cancelled", "consequence": "Maximum Potential Earnout Payment is $24,209,163." }
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "metricValue": "12250000",
+      "payout": "9188034.19",
+      "evidence": [
+        { "page": 12, "quote": "if EBITDA for the Covered Business for the Covered Period is determined to be $12,250,000" },
+        { "page": 12, "quote": "then the Earnout Amount would be equal to $9,188,034.19" }
+      ]
+    }
+  ],
+  "suspectedInstructions": []
+}

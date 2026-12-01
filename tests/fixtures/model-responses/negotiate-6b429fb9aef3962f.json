@@ -1,0 +1,41 @@
+{
+  "costLabel": "insurance",
+  "existingTreatment": {
+    "reading": "depends",
+    "explanation": "Section 8(a) keeps buyer-group corporate overhead out of EBITDA, but lets the Business be charged its allocable share of third-party costs and names group insurance as an example. The allocation qualifies only if it does not exceed the insurance expense Seller historically incurred, allowing for general market price increases.",
+    "missingFact": "Seller's historical insurance expense for comparable cover",
+    "evidence": [
+      { "page": 11, "quote": "IW may purchase insurance for all operating subsidiaries, including the Business, and allocate a portion of the cost thereof to the Business" },
+      { "page": 11, "quote": "provided the cost for such products or services do not exceed the amount of expense (if any) historically incurred by Seller for such type of product or service" }
+    ]
+  },
+  "existingClauseSufficient": {
+    "sufficient": false,
+    "explanation": "The historical-cost proviso helps, but Purchaser determines the allocable share and there is no fixed limit or required allocation method. If Seller's historical insurance expense was at least as high as the allocation, the whole charge reduces first-period EBITDA."
+  },
+  "options": [
+    {
+      "title": "Cap the qualifying insurance allocation",
+      "existingWording": { "page": 11, "quote": "(B) its allocable share (as reasonably determined by Purchaser) of any out-of-pocket costs for products or services purchased or procured by IW or its subsidiaries or affiliates from third parties for the benefit of the Business" },
+      "issue": "Purchaser decides the share of group insurance cost charged to the Business. Under the qualifying reading, every dollar allocated reduces EBITDA, and near the target each dollar of EBITDA is worth $6.5625 of earn-out.",
+      "proposedEdit": "provided further that, for purposes of calculating EBITDA for any EBITDA Measurement Period, the aggregate amount of insurance costs allocated to the Business under clause (B) shall not exceed $40,000.",
+      "buyerCanStill": "Move the Business onto IW's group insurance policy and allocate cost to it in its management accounts as it sees fit.",
+      "sellerGains": "A known ceiling on how much allocated insurance cost can reduce earn-out EBITDA, whatever allocation method Purchaser uses.",
+      "objectionOrConcession": "Purchaser may say a fixed cap ignores premium inflation. A possible concession is to index the cap to the general market price increase the clause already allows for, or to agree the cap per period.",
+      "callQuestion": "What insurance cost do you expect to allocate to the Business in the first measurement period, and on what basis?",
+      "mechanism": { "kind": "cap_qualifying_charge", "capAmount": "40000", "nonMonetaryBenefit": null }
+    },
+    {
+      "title": "Require a documented allocation basis",
+      "existingWording": { "page": 11, "quote": "its allocable share (as reasonably determined by Purchaser)" },
+      "issue": "The allocation is left to Purchaser's reasonable determination, with no stated method or comparison to Seller's historical expense in the EBITDA Statement.",
+      "proposedEdit": "Purchaser shall allocate insurance costs to the Business on a documented basis applied consistently across IW's operating subsidiaries, and each EBITDA Statement shall show the amount allocated, the basis used and Seller's historical expense for that type of cover.",
+      "buyerCanStill": "Choose the allocation method and keep the Business on the group policy.",
+      "sellerGains": "Visibility of how the charge is set and the evidence needed to test the historical-cost proviso when objecting to an EBITDA Statement.",
+      "objectionOrConcession": "Purchaser may resist extra reporting. The information is already needed to prepare the EBITDA Statement, so the burden is limited.",
+      "callQuestion": "Will you show the insurance allocation and its basis as a separate line in each monthly EBITDA Statement?",
+      "mechanism": { "kind": "no_formula_change", "capAmount": null, "nonMonetaryBenefit": "Improves visibility and supports a Notice of Objection. It does not change the payout formula, so no payout difference is calculated." }
+    }
+  ],
+  "suspectedInstructions": []
+}
